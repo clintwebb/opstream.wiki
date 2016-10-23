@@ -3,7 +3,8 @@ Welcome to the librisp wiki!
 # Overview
 
 RISP is a streamable binary encoding sub-protocol that can be used to build up more advanced protocols.   
-RISP, short for Reduced Instruction Set Protocol, based on the CPU design of the similar name (RISC).
+
+RISP, short for Reduced Instruction Set Protocol, is based on the CPU design of the similar name (RISC).
 
 It is a command based protocol that handles very simple primatives:
 
@@ -21,7 +22,8 @@ RISP is encoded using a 16-bit (2 byte) command ID.  The command ID uses the hig
 
 The effective ranges are:
 
-|| Range          || Type   || Integer Bytes following || Mask || Common Name ||
+| Range            | Type    | Integer Bytes following | Mask | Common Name |
+|------------------|---------|-------------------------|------|-------------|
 | 0x0000 to 0x0fff | Integer | 1  | 0 000 xxxx xxxx | Char, Byte-Integer |
 | 0x1000 to 0x1fff | Integer | 2  | 0 001 xxxx xxxx | Short Integer |
 | 0x2000 to 0x2fff | Integer | 4  | 0 010 xxxx xxxx | Integer |
@@ -34,7 +36,7 @@ The effective ranges are:
 | 0x9000 to 0x9fff | String  | 2  | 1 001 xxxx xxxx | String, Max length of 64k |
 | 0xa000 to 0xafff | String  | 4  | 1 010 xxxx xxxx | String, Max Length of 4gb (in theory, practically no) |
 | 0xb000 to 0xbfff | String  | 8  | 1 011 xxxx xxxx | String, Max Length of 16777216tb (in theory, practically no) |
-| 0xc000 to 0xffff | None    | 0  | 1 1xx xxxx xxxx |
+| 0xc000 to 0xffff | None    | 0  | 1 1xx xxxx xxxx | |
 
 ## Strings
 
