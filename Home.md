@@ -21,22 +21,32 @@ RISP is encoded using a 16-bit (2 byte) command ID.  The command ID uses the hig
 
 The effective ranges are:
 
-|| Range          || Type   || Integer Bytes following || Mask || 
-| 0x0000 to 0x0fff | Integer | 1  | 0 000 xxxx xxxx |
-| 0x1000 to 0x1fff | Integer | 2  | 0 001 xxxx xxxx |
-| 0x2000 to 0x2fff | Integer | 4  | 0 010 xxxx xxxx |
-| 0x3000 to 0x3fff | Integer | 8  | 0 011 xxxx xxxx |
-| 0x4000 to 0x4fff | Integer | 16 | 0 100 xxxx xxxx |
-| 0x5000 to 0x5fff | Integer | 32 | 0 101 xxxx xxxx |
-| 0x6000 to 0x6fff | Integer | 64 | 0 110 xxxx xxxx |
-| 0x7000 to 0x7fff | None    | 0  | 0 111 xxxx xxxx |
-| 0x8000 to 0x8fff | String  | 1  | 1 000 xxxx xxxx |
-| 0x9000 to 0x9fff | String  | 2  | 1 001 xxxx xxxx |
-| 0xa000 to 0xafff | String  | 4  | 1 010 xxxx xxxx |
-| 0xb000 to 0xbfff | String  | 8  | 1 011 xxxx xxxx |
+|| Range          || Type   || Integer Bytes following || Mask || Common Name ||
+| 0x0000 to 0x0fff | Integer | 1  | 0 000 xxxx xxxx | Char, Byte-Integer |
+| 0x1000 to 0x1fff | Integer | 2  | 0 001 xxxx xxxx | Short Integer |
+| 0x2000 to 0x2fff | Integer | 4  | 0 010 xxxx xxxx | Integer |
+| 0x3000 to 0x3fff | Integer | 8  | 0 011 xxxx xxxx | Long Long |
+| 0x4000 to 0x4fff | Integer | 16 | 0 100 xxxx xxxx | |
+| 0x5000 to 0x5fff | Integer | 32 | 0 101 xxxx xxxx | |
+| 0x6000 to 0x6fff | Integer | 64 | 0 110 xxxx xxxx | |
+| 0x7000 to 0x7fff | None    | 0  | 0 111 xxxx xxxx | |
+| 0x8000 to 0x8fff | String  | 1  | 1 000 xxxx xxxx | String, Max length of 255 bytes |
+| 0x9000 to 0x9fff | String  | 2  | 1 001 xxxx xxxx | String, Max length of 64k |
+| 0xa000 to 0xafff | String  | 4  | 1 010 xxxx xxxx | String, Max Length of 4gb (in theory, practically no) |
+| 0xb000 to 0xbfff | String  | 8  | 1 011 xxxx xxxx | String, Max Length of 16777216tb (in theory, practically no) |
 | 0xc000 to 0xffff | None    | 0  | 1 1xx xxxx xxxx |
 
+## Strings
 
+Strings work by having an initial parameter which is an integer (of different sizes depending on the ID range).  That integer value then indicates how many bytes follow which is the string value.  It essentially encodes the length of the string, and then the string itself.
+
+The Length part of the String is always treated as an unsigned Integer.
+
+## Integers
+
+Integer parameters are treated as signed Integers, however, RISP itself does not care much, you can implement it however you want.  
+
+The only exception to this is the Integer part of the Strings.  These are always unsigned (negative string lengths don't make sense).
 
 # Best Practices.
 
