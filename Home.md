@@ -22,21 +22,23 @@ RISP is encoded using a 16-bit (2 byte) command ID.  The command ID uses the hig
 
 The effective ranges are:
 
+
 | Range            | Type    | Integer Bytes following | Mask | Common Name |
 |------------------|---------|-------------------------|------|-------------|
-| 0x0000 to 0x0fff | Integer | 1  | `0 000 xxxx xxxx` | Char, Byte-Integer |
-| 0x1000 to 0x1fff | Integer | 2  | `0 001 xxxx xxxx` | Short Integer |
-| 0x2000 to 0x2fff | Integer | 4  | `0 010 xxxx xxxx` | Integer |
-| 0x3000 to 0x3fff | Integer | 8  | `0 011 xxxx xxxx` | Long Long |
-| 0x4000 to 0x4fff | Integer | 16 | `0 100 xxxx xxxx` | |
-| 0x5000 to 0x5fff | Integer | 32 | `0 101 xxxx xxxx` | |
-| 0x6000 to 0x6fff | Integer | 64 | `0 110 xxxx xxxx` | |
-| 0x7000 to 0x7fff | None    | 0  | `0 111 xxxx xxxx` | |
-| 0x8000 to 0x8fff | String  | 1  | `1 000 xxxx xxxx` | String, Max length of 255 bytes |
-| 0x9000 to 0x9fff | String  | 2  | `1 001 xxxx xxxx` | String, Max length of 64k |
-| 0xa000 to 0xafff | String  | 4  | `1 010 xxxx xxxx` | String, Max Length of 4gb |
-| 0xb000 to 0xbfff | String  | 8  | `1 011 xxxx xxxx` | String, Max Length of 16777216tb |
-| 0xc000 to 0xffff | None    | 0  | `1 1xx xxxx xxxx` | |
+| 0x0000 to 0x0fff | Integer | 1  | `0.000.xxxx.xxxx.xxxx` | Char, Byte-Integer |
+| 0x1000 to 0x1fff | Integer | 2  | `0.001.xxxx.xxxx.xxxx` | Short Integer |
+| 0x2000 to 0x2fff | Integer | 4  | `0.010.xxxx.xxxx.xxxx` | Integer |
+| 0x3000 to 0x3fff | Integer | 8  | `0.011.xxxx.xxxx.xxxx` | Long Long |
+| 0x4000 to 0x4fff | Integer | 16 | `0.100.xxxx.xxxx.xxxx` | |
+| 0x5000 to 0x5fff | Integer | 32 | `0.101.xxxx.xxxx.xxxx` | |
+| 0x6000 to 0x6fff | Integer | 64 | `0.110.xxxx.xxxx.xxxx` | |
+| 0x7000 to 0x7fff | None    | 0  | `0.111.xxxx.xxxx.xxxx` | |
+| 0x8000 to 0x8fff | String  | 1  | `1.000.xxxx.xxxx.xxxx` | String, Max length of 255 bytes |
+| 0x9000 to 0x9fff | String  | 2  | `1.001.xxxx.xxxx.xxxx` | String, Max length of 64k |
+| 0xa000 to 0xafff | String  | 4  | `1.010.xxxx.xxxx.xxxx` | String, Max Length of 4gb |
+| 0xb000 to 0xbfff | String  | 8  | `1.011.xxxx.xxxx.xxxx` | String, Max Length of 16777216tb |
+| 0xc000 to 0xffff | None    | 0  | `1.1xx.xxxx.xxxx.xxxx` | |
+
 
 ## Strings
 
