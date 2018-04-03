@@ -1,12 +1,10 @@
-Welcome to the librisp wiki!
-
 # Overview
 
 RISP is a streamable binary encoding sub-protocol that can be used to build up more advanced protocols.   
 
-RISP, short for Reduced Instruction Set Protocol, is based on the CPU design of the similar name (RISC).
+RISP, short for Reduced Instruction Set Protocol, is very loosly-based on the concept of the RISC CPU architecture.
 
-It is a command based protocol that handles very simple primatives:
+It is a command based protocol that handles very simple primitives:
 
 * Parameter-less commands
 * Commands with a single Integer parameter (of varying sizes)
@@ -25,13 +23,13 @@ The effective ranges are:
 
 | Range            | Type    | Integer Bytes following | Mask | Common Name |
 |------------------|---------|-------------------------|------|-------------|
-| 0x0000 to 0x0fff | Integer | 1  | `0.000.xxxx.xxxx.xxxx` | Char, Byte-Integer |
-| 0x1000 to 0x1fff | Integer | 2  | `0.001.xxxx.xxxx.xxxx` | Short Integer |
-| 0x2000 to 0x2fff | Integer | 4  | `0.010.xxxx.xxxx.xxxx` | Integer |
-| 0x3000 to 0x3fff | Integer | 8  | `0.011.xxxx.xxxx.xxxx` | Long Long |
-| 0x4000 to 0x4fff | Integer | 16 | `0.100.xxxx.xxxx.xxxx` | |
-| 0x5000 to 0x5fff | Integer | 32 | `0.101.xxxx.xxxx.xxxx` | |
-| 0x6000 to 0x6fff | Integer | 64 | `0.110.xxxx.xxxx.xxxx` | |
+| 0x0000 to 0x0fff | Integer | 1  | `0.000.xxxx.xxxx.xxxx` | Char, Byte-Integer (8-bit) |
+| 0x1000 to 0x1fff | Integer | 2  | `0.001.xxxx.xxxx.xxxx` | Short Integer (16-bit) |
+| 0x2000 to 0x2fff | Integer | 4  | `0.010.xxxx.xxxx.xxxx` | Integer (32-bit) |
+| 0x3000 to 0x3fff | Integer | 8  | `0.011.xxxx.xxxx.xxxx` | Long Long (64-bit) |
+| 0x4000 to 0x4fff | Integer | 16 | `0.100.xxxx.xxxx.xxxx` | (128-bit) |
+| 0x5000 to 0x5fff | Integer | 32 | `0.101.xxxx.xxxx.xxxx` | (256-bit) |
+| 0x6000 to 0x6fff | Integer | 64 | `0.110.xxxx.xxxx.xxxx` | (512-bit) |
 | 0x7000 to 0x7fff | None    | 0  | `0.111.xxxx.xxxx.xxxx` | |
 | 0x8000 to 0x8fff | String  | 1  | `1.000.xxxx.xxxx.xxxx` | String, Max length of 255 bytes |
 | 0x9000 to 0x9fff | String  | 2  | `1.001.xxxx.xxxx.xxxx` | String, Max length of 64k |
@@ -66,7 +64,7 @@ A simple example could be:
   LOGIN
 ```
 
-In that example, the first command USERNAME simply sets the Username parameter in the session data to that value.  (Note that the implementation will need to be sure to keep incoming data seperate from running data, just setting a Username variable, shouldn't change the Username that the session is running under.  So these operations certainly can have some sanity logic in there.)
+In that example, the first command USERNAME simply sets the Username parameter in the session data to that value.  (Note that the implementation will need to be sure to keep incoming data separate from running data, just setting a Username variable, shouldn't change the Username that the session is running under.  So these operations certainly can have some sanity logic in there.)
 
 The next command can set the PASSWORD parameter.  
 
@@ -87,6 +85,10 @@ These protocols are essentially laid out as:
 ```
 
 This also means that each main parameter can have its own protcol insides.  
+
+In this example, the RISP stream initially just contains one command, the LOGIN command.  That LOGIN command however, has a string parameter.  The contents of that string parameter contains more RISP commands, that can be processed again.  In this case, that exposes the USERNAME and PASSWORD commands.  When all processing of the string parameter is complete, then the LOGIN logic should then attempt to utilise those parameters that were set.
+
+Depending on how complex your operations and protocol is, or your defined security model, each outer command may have completely separate RISP processing of the inner commands.  This does generally mean more time developing the code handling the protocol, but ensures that inner commands are not mixed inappropriately.   
 
 
 ### Hybrid with RISP and JSON
