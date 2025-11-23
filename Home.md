@@ -72,11 +72,22 @@ The next command can set the PASSWORD parameter.
 
 Then the LOGIN command runs, and it checks the Username and Password params and performs the action.  It would likely respond with some command that indicates success or failure.  But each individual command does a very discreet task.
 
+Note that the following operation would essentially do exactly the same thing as the first example:
+
+```
+  PASSWORD <string>
+  USERNAME <string>
+  LOGIN
+```
+In this example, the ordering of the commands doesn't matter, because they are just setting some values within the session.  
+
+
+
 ### Layering the Protocol
 
 In many cases there are advantages in layering the protocol.  There is a slight potential performance penalty, but it allows for more detailed protocols.
 
-By Layering, we mean that you might have commands that perform some action, and the parameter for that command is actually a binary stream of a bunch of other RISP commands that set the Data required for that operation.   
+By Layering, we mean that you might have commands that perform some action, and the parameter for that command is actually a binary stream which contains a other RISP commands that set the Data required for that operation.   
 
 These protocols are essentially laid out as:
 
@@ -87,6 +98,8 @@ These protocols are essentially laid out as:
 ```
 
 This also means that each main parameter can have its own protcol insides.  
+
+How this works, is that when the LOGIN string is received, it simply passes that string through another RISP processor which then parses out and executes the commands within it.  There is nothing special about it, and risp doesn't handle it specifically, just the flexibility of the protocol allows it.   
 
 
 ### Hybrid with RISP and JSON
